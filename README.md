@@ -138,10 +138,6 @@ gcc -std=c99 -Wall -Wextra -I. -o test_drivers test_drivers.c
 ./test_drivers
 ```
 
-## Known limitations
-
-- Three of the 40 driver tests fail. All three cover ECG baseline tracking and heart rate calculation.
-- The BMI270 driver needs the Bosch configuration file, which this repository does not include.
 
 ## Contributors
 
