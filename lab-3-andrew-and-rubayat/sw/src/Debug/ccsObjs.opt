@@ -1,0 +1,12 @@
+"./Clock.obj"
+"./LCD.obj"
+"./Lab3.obj"
+"./Lab3Main.obj"
+"./PLL.obj"
+"./ST7735.obj"
+"./Sound.obj"
+"./Switch.obj"
+"./Timer0A.obj"
+"./tm4c123gh6pm_startup_ccs.obj"
+"../tm4c123gh6pm.cmd"
+-llibc.a

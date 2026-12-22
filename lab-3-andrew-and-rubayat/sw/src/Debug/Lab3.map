@@ -1,0 +1,682 @@
+******************************************************************************
+                  TI ARM Linker Unix v20.2.7                   
+******************************************************************************
+>> Linked Fri Feb 20 16:47:22 2026
+
+OUTPUT FILE NAME:   <Lab3.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00003249
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00040000  00003c1e  0003c3e2  R  X
+  SRAM                  20000000   00008000  000002b5  00007d4b  RW X
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    00003c20   00003c20    r-x
+  00000000    00000000    0000026c   0000026c    r-- .intvecs
+  0000026c    0000026c    0000305c   0000305c    r-x .text
+  000032c8    000032c8    000008ee   000008ee    r-- .const
+  00003bb8    00003bb8    00000068   00000068    r-- .cinit
+20000000    20000000    000002b8   00000000    rw-
+  20000000    20000000    00000200   00000000    rw- .stack
+  20000200    20000200    0000005d   00000000    rw- .bss
+  20000260    20000260    00000058   00000000    rw- .data
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    0000026c     
+                  00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
+
+.text      0    0000026c    0000305c     
+                  0000026c    00001c6c     ST7735.obj (.text)
+                  00001ed8    00000870     LCD.obj (.text)
+                  00002748    000002b4     Lab3.obj (.text)
+                  000029fc    00000218     Clock.obj (.text)
+                  00002c14    00000184     Switch.obj (.text)
+                  00002d98    00000112     tm4c123gh6pm_startup_ccs.obj (.text)
+                  00002eaa    00000002     --HOLE-- [fill = 0]
+                  00002eac    00000108     Sound.obj (.text)
+                  00002fb4    000000c4     Timer0A.obj (.text)
+                  00003078    0000009c     rtsv7M4_T_le_v4SPD16_eabi.lib : memcpy_t2.asm.obj (.text)
+                  00003114    00000088     PLL.obj (.text)
+                  0000319c    00000068     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  00003204    00000044                                   : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  00003248    00000034                                   : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  0000327c    0000001c                                   : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset:__TI_zero_init_nomemset)
+                  00003298    0000001a     Lab3Main.obj (.text)
+                  000032b2    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  000032c0    00000004                                   : pre_init.c.obj (.text:_system_pre_init)
+                  000032c4    00000004                                   : exit.c.obj (.text:abort:abort)
+
+.const     0    000032c8    000008ee     
+                  000032c8    000004fb     ST7735.obj (.const:.string:Font)
+                  000037c3    00000200     ST7735.obj (.const:.string:dBfs)
+                  000039c3    00000067     ST7735.obj (.const:.string:Bcmd)
+                  00003a2a    0000003c     LCD.obj (.const:.string:dx60)
+                  00003a66    0000003c     LCD.obj (.const:.string:dy60)
+                  00003aa2    0000003c     ST7735.obj (.const:circle)
+                  00003ade    0000003b     ST7735.obj (.const:.string:Rcmd1)
+                  00003b19    00000003     --HOLE-- [fill = 0]
+                  00003b1c    00000030     LCD.obj (.const:.string)
+                  00003b4c    0000002b     ST7735.obj (.const:.string:Rcmd3)
+                  00003b77    00000001     --HOLE-- [fill = 0]
+                  00003b78    00000024     ST7735.obj (.const:smallCircle)
+                  00003b9c    0000000d     ST7735.obj (.const:.string:Rcmd2green)
+                  00003ba9    0000000d     ST7735.obj (.const:.string:Rcmd2red)
+
+.cinit     0    00003bb8    00000068     
+                  00003bb8    00000044     (.cinit..data.load) [load image, compression = lzss]
+                  00003bfc    0000000c     (__TI_handler_table)
+                  00003c08    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  00003c10    00000010     (__TI_cinit_table)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.bss       0    20000200    0000005d     UNINITIALIZED
+                  20000200    00000016     LCD.obj (.bss)
+                  20000216    00000002     --HOLE--
+                  20000218    0000000c     Switch.obj (.bss)
+                  20000224    0000000c     (.common:Message)
+                  20000230    00000008     Switch.obj (.bss:debounceCount)
+                  20000238    00000004     ST7735.obj (.bss)
+                  2000023c    00000004     (.common:Messageindex)
+                  20000240    00000004     (.common:PeriodicTask0)
+                  20000244    00000004     (.common:X)
+                  20000248    00000004     (.common:Ymax)
+                  2000024c    00000004     (.common:Ymin)
+                  20000250    00000004     (.common:Yrange)
+                  20000254    00000003     Clock.obj (.bss:AlarmTime)
+                  20000257    00000003     Clock.obj (.bss)
+                  2000025a    00000003     Clock.obj (.bss:CurrentTime)
+
+.data      0    20000260    00000058     UNINITIALIZED
+                  20000260    00000030     LCD.obj (.data:nums$1)
+                  20000290    00000014     ST7735.obj (.data)
+                  200002a4    0000000e     Lab3.obj (.data)
+                  200002b2    00000005     LCD.obj (.data)
+                  200002b7    00000001     Clock.obj (.data)
+
+.stack     0    20000000    00000200     UNINITIALIZED
+                  20000000    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  20000004    000001fc     --HOLE--
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
+    ./
+       ST7735.obj                     7276    2114      56     
+       LCD.obj                        2160    168       75     
+       tm4c123gh6pm_startup_ccs.obj   274     620       0      
+       Lab3.obj                       692     0         14     
+       Clock.obj                      536     0         10     
+       Switch.obj                     388     0         20     
+       Sound.obj                      264     0         0      
+       Timer0A.obj                    196     0         4      
+       PLL.obj                        136     0         0      
+       Lab3Main.obj                   26      0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         11948   2902      179    
+                                                               
+    /Applications/ti/ti-cgt-arm_20.2.7.LTS/lib/rtsv7M4_T_le_v4SPD16_eabi.lib
+       memcpy_t2.asm.obj              156     0         0      
+       copy_decompress_lzss.c.obj     104     0         0      
+       autoinit.c.obj                 68      0         0      
+       boot_cortex_m.c.obj            52      0         0      
+       copy_zero_init.c.obj           28      0         0      
+       copy_decompress_none.c.obj     14      0         0      
+       exit.c.obj                     4       0         0      
+       pre_init.c.obj                 4       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         430     0         0      
+                                                               
+       Stack:                         0       0         512    
+       Linker Generated:              0       104       0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   12378   3006      691    
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 00003c10 records: 2, size/record: 8, table size: 16
+	.data: load addr=00003bb8, load size=00000044 bytes, run addr=20000260, run size=00000058 bytes, compression=lzss
+	.bss: load addr=00003c08, load size=00000008 bytes, run addr=20000200, run size=0000005d bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 00003bfc records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_decompress_lzss
+	index: 1, handler: __TI_decompress_none
+	index: 2, handler: __TI_zero_init
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+00002dc9  ADC0Seq0_Handler              
+00002dcb  ADC0Seq1_Handler              
+00002dcd  ADC0Seq2_Handler              
+00002dcf  ADC0Seq3_Handler              
+00002e0d  ADC1Seq0_Handler              
+00002e0f  ADC1Seq1_Handler              
+00002e11  ADC1Seq2_Handler              
+00002e13  ADC1Seq3_Handler              
+00002535  Analog_Draw                   
+000024b1  Analog_Init                   
+000032c5  C$$EXIT                       
+00002dfb  CAN0_Handler                  
+00002dfd  CAN1_Handler                  
+00002dff  CAN2_Handler                  
+00002a35  Clock_1s_Tick                 
+00002b95  Clock_Alarm                   
+00002baf  Clock_AlarmArmed              
+00002bc7  Clock_AlarmRinging            
+000029fd  Clock_Init                    
+00002b7b  Clock_Now                     
+00002ac5  Clock_ProcessButtons          
+00002bdf  Clock_SetMode                 
+00002be5  Clock_StopAlarm               
+00002ddf  Comp0_Handler                 
+00002de1  Comp1_Handler                 
+00002de3  Comp2_Handler                 
+00002da7  DebugMon_Handler              
+000002cf  Delay1ms                      
+00002e91  DisableInterrupts             
+00002e95  EnableInterrupts              
+00002ea1  EndCritical                   
+00002e01  Ethernet_Handler              
+00002e17  ExtBus_Handler                
+00002e51  FPU_Handler                   
+00002e61  Fan0_Handler                  
+00002de7  FlashCtl_Handler              
+00002dad  GPIOPortA_Handler             
+00002daf  GPIOPortB_Handler             
+00002db1  GPIOPortC_Handler             
+00002db3  GPIOPortD_Handler             
+00002db5  GPIOPortE_Handler             
+00002de9  GPIOPortF_Handler             
+00002deb  GPIOPortG_Handler             
+00002ded  GPIOPortH_Handler             
+00002e19  GPIOPortJ_Handler             
+00002e1b  GPIOPortK_Handler             
+00002e1d  GPIOPortL_Handler             
+00002e5b  GPIOPortM_Handler             
+00002e5d  GPIOPortN_Handler             
+00002e65  GPIOPortP1_Handler            
+00002e67  GPIOPortP2_Handler            
+00002e69  GPIOPortP3_Handler            
+00002e6b  GPIOPortP4_Handler            
+00002e6d  GPIOPortP5_Handler            
+00002e6f  GPIOPortP6_Handler            
+00002e71  GPIOPortP7_Handler            
+00002e63  GPIOPortP_Handler             
+00002e75  GPIOPortQ1_Handler            
+00002e77  GPIOPortQ2_Handler            
+00002e79  GPIOPortQ3_Handler            
+00002e7b  GPIOPortQ4_Handler            
+00002e7d  GPIOPortQ5_Handler            
+00002e7f  GPIOPortQ6_Handler            
+00002e81  GPIOPortQ7_Handler            
+00002e73  GPIOPortQ_Handler             
+00002e83  GPIOPortR_Handler             
+00002e85  GPIOPortS_Handler             
+0000204b  Graphics_DrawAlarm            
+000020b1  Graphics_DrawStatus           
+00001ff3  Graphics_DrawTime             
+00002e03  Hibernate_Handler             
+00002dbd  I2C0_Handler                  
+00002df7  I2C1_Handler                  
+00002e2d  I2C2_Handler                  
+00002e2f  I2C3_Handler                  
+00002e57  I2C4_Handler                  
+00002e59  I2C5_Handler                  
+00002e15  I2S0_Handler                  
+00001f51  LCD_Init                      
+00001f61  LCD_SetTheme                  
+00002e55  LPC0_Handler                  
+000027b7  Lab3_Init                     
+0000284d  Lab3_Loop                     
+20000224  Message                       
+2000023c  Messageindex                  
+00001a07  Output_Clear                  
+00001a21  Output_Color                  
+000019f7  Output_Init                   
+00001a11  Output_Off                    
+00001a19  Output_On                     
+00002e53  PECI0_Handler                 
+00003115  PLL_Init                      
+00002dbf  PWM0Fault_Handler             
+00002dc1  PWM0Generator0_Handler        
+00002dc3  PWM0Generator1_Handler        
+00002dc5  PWM0Generator2_Handler        
+00002e07  PWM0Generator3_Handler        
+00002e8f  PWM1Fault_Handler             
+00002e87  PWM1Generator0_Handler        
+00002e89  PWM1Generator1_Handler        
+00002e8b  PWM1Generator2_Handler        
+00002e8d  PWM1Generator3_Handler        
+00002da9  PendSV_Handler                
+20000240  PeriodicTask0                 
+00002dc7  Quadrature0_Handler           
+00002df9  Quadrature1_Handler           
+00002e5f  Quadrature2_Handler           
+00002d99  ResetISR                      
+00002dbb  SSI0_Handler                  
+00002df1  SSI1_Handler                  
+00002e1f  SSI2_Handler                  
+00002e21  SSI3_Handler                  
+00000af9  ST7735_Color565               
+00000b61  ST7735_DrawBitmap             
+00000ee7  ST7735_DrawChar               
+00000d79  ST7735_DrawCharS              
+00000a21  ST7735_DrawCircle             
+00000745  ST7735_DrawFastHLine          
+0000064f  ST7735_DrawFastVLine          
+00001d6f  ST7735_DrawLine               
+000005f1  ST7735_DrawPixel              
+00000949  ST7735_DrawSmallCircle        
+00001069  ST7735_DrawString             
+00000831  ST7735_FillRect               
+000007f3  ST7735_FillScreen             
+000004bb  ST7735_InitB                  
+000004db  ST7735_InitR                  
+0000149d  ST7735_InvertDisplay          
+00001c8d  ST7735_Line                   
+000018dd  ST7735_OutChar                
+00001999  ST7735_OutString              
+0000125f  ST7735_OutUDec                
+000012d3  ST7735_OutUDec4               
+00001347  ST7735_OutUDec5               
+000017e9  ST7735_PlotBar                
+000014bd  ST7735_PlotClear              
+000015d9  ST7735_PlotLine               
+00001889  ST7735_PlotNext               
+000018a3  ST7735_PlotNextErase          
+00001525  ST7735_PlotPoint              
+00001713  ST7735_PlotPoints             
+0000183f  ST7735_PlotdBfs               
+00001239  ST7735_SetCursor              
+000013d1  ST7735_SetRotation            
+000019b7  ST7735_SetTextColor           
+00001d43  ST7735_SetX                   
+00000b2d  ST7735_SwapColor              
+00001a59  ST7735_XYplot                 
+00001a49  ST7735_XYplotInit             
+00001a2f  ST7735_sDecOut2               
+00001a39  ST7735_uBinOut6               
+00002da5  SVC_Handler                   
+00002ead  Sound_Init                    
+00002f2b  Sound_Off                     
+20000298  StTextColor                   
+20000290  StX                           
+20000294  StY                           
+00002e99  StartCritical                 
+00002c9b  Switch_10ms_Handler           
+00002d53  Switch_GetPressedEvents       
+00002c91  Switch_In                     
+00002c15  Switch_Init                   
+00002de5  SysCtl_Handler                
+00002f7d  SysTick_Handler               
+0000302b  Timer0A_Handler               
+00002fb5  Timer0A_Init                  
+0000303b  Timer0A_Stop                  
+00002dd5  Timer0B_Handler               
+00002dd7  Timer1A_Handler               
+00002dd9  Timer1B_Handler               
+00002ddb  Timer2A_Handler               
+00002ddd  Timer2B_Handler               
+00002df3  Timer3A_Handler               
+00002df5  Timer3B_Handler               
+00002e31  Timer4A_Handler               
+00002e33  Timer4B_Handler               
+00002e35  Timer5A_Handler               
+00002e37  Timer5B_Handler               
+00002db7  UART0_Handler                 
+00002db9  UART1_Handler                 
+00002def  UART2_Handler                 
+00002e23  UART3_Handler                 
+00002e25  UART4_Handler                 
+00002e27  UART5_Handler                 
+00002e29  UART6_Handler                 
+00002e2b  UART7_Handler                 
+00002e05  USB0_Handler                  
+00002dd1  WDT_Handler                   
+00002ea7  WaitForInterrupt              
+00002e39  WideTimer0A_Handler           
+00002e3b  WideTimer0B_Handler           
+00002e3d  WideTimer1A_Handler           
+00002e3f  WideTimer1B_Handler           
+00002e41  WideTimer2A_Handler           
+00002e43  WideTimer2B_Handler           
+00002e45  WideTimer3A_Handler           
+00002e47  WideTimer3B_Handler           
+00002e49  WideTimer4A_Handler           
+00002e4b  WideTimer4B_Handler           
+00002e4d  WideTimer5A_Handler           
+00002e4f  WideTimer5B_Handler           
+20000244  X                             
+20000248  Ymax                          
+2000024c  Ymin                          
+20000250  Yrange                        
+20000200  __STACK_END                   
+00000200  __STACK_SIZE                  
+20000200  __STACK_TOP                   
+00003c10  __TI_CINIT_Base               
+00003c20  __TI_CINIT_Limit              
+00003bfc  __TI_Handler_Table_Base       
+00003c08  __TI_Handler_Table_Limit      
+00003205  __TI_auto_init_nobinit_nopinit
+0000319d  __TI_decompress_lzss          
+000032b3  __TI_decompress_none          
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+0000327d  __TI_zero_init_nomemset       
+00003079  __aeabi_memcpy                
+00003079  __aeabi_memcpy4               
+00003079  __aeabi_memcpy8               
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+UNDEFED   __mpu_init                    
+20000000  __stack                       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+00003249  _c_int00_noargs               
+UNDEFED   _system_post_cinit            
+000032c1  _system_pre_init              
+000032c5  abort                         
+ffffffff  binit                         
+00003aa2  circle                        
+000037c3  dBfs                          
+000019e9  ferror                        
+000019dd  fgetc                         
+000010ed  fillmessage                   
+0000112f  fillmessage4                  
+000011a1  fillmessage5                  
+000019cb  fputc                         
+00000000  g_pfnVectors                  
+200002a0  lastj                         
+00003299  main                          
+00003079  memcpy                        
+00001a79  plotLineX                     
+00001b95  plotLineY                     
+00003b78  smallCircle                   
+00002e0b  uDMA_Error                    
+00002e09  uDMA_Handler                  
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_static_base__            
+00000000  g_pfnVectors                  
+00000200  __STACK_SIZE                  
+000002cf  Delay1ms                      
+000004bb  ST7735_InitB                  
+000004db  ST7735_InitR                  
+000005f1  ST7735_DrawPixel              
+0000064f  ST7735_DrawFastVLine          
+00000745  ST7735_DrawFastHLine          
+000007f3  ST7735_FillScreen             
+00000831  ST7735_FillRect               
+00000949  ST7735_DrawSmallCircle        
+00000a21  ST7735_DrawCircle             
+00000af9  ST7735_Color565               
+00000b2d  ST7735_SwapColor              
+00000b61  ST7735_DrawBitmap             
+00000d79  ST7735_DrawCharS              
+00000ee7  ST7735_DrawChar               
+00001069  ST7735_DrawString             
+000010ed  fillmessage                   
+0000112f  fillmessage4                  
+000011a1  fillmessage5                  
+00001239  ST7735_SetCursor              
+0000125f  ST7735_OutUDec                
+000012d3  ST7735_OutUDec4               
+00001347  ST7735_OutUDec5               
+000013d1  ST7735_SetRotation            
+0000149d  ST7735_InvertDisplay          
+000014bd  ST7735_PlotClear              
+00001525  ST7735_PlotPoint              
+000015d9  ST7735_PlotLine               
+00001713  ST7735_PlotPoints             
+000017e9  ST7735_PlotBar                
+0000183f  ST7735_PlotdBfs               
+00001889  ST7735_PlotNext               
+000018a3  ST7735_PlotNextErase          
+000018dd  ST7735_OutChar                
+00001999  ST7735_OutString              
+000019b7  ST7735_SetTextColor           
+000019cb  fputc                         
+000019dd  fgetc                         
+000019e9  ferror                        
+000019f7  Output_Init                   
+00001a07  Output_Clear                  
+00001a11  Output_Off                    
+00001a19  Output_On                     
+00001a21  Output_Color                  
+00001a2f  ST7735_sDecOut2               
+00001a39  ST7735_uBinOut6               
+00001a49  ST7735_XYplotInit             
+00001a59  ST7735_XYplot                 
+00001a79  plotLineX                     
+00001b95  plotLineY                     
+00001c8d  ST7735_Line                   
+00001d43  ST7735_SetX                   
+00001d6f  ST7735_DrawLine               
+00001f51  LCD_Init                      
+00001f61  LCD_SetTheme                  
+00001ff3  Graphics_DrawTime             
+0000204b  Graphics_DrawAlarm            
+000020b1  Graphics_DrawStatus           
+000024b1  Analog_Init                   
+00002535  Analog_Draw                   
+000027b7  Lab3_Init                     
+0000284d  Lab3_Loop                     
+000029fd  Clock_Init                    
+00002a35  Clock_1s_Tick                 
+00002ac5  Clock_ProcessButtons          
+00002b7b  Clock_Now                     
+00002b95  Clock_Alarm                   
+00002baf  Clock_AlarmArmed              
+00002bc7  Clock_AlarmRinging            
+00002bdf  Clock_SetMode                 
+00002be5  Clock_StopAlarm               
+00002c15  Switch_Init                   
+00002c91  Switch_In                     
+00002c9b  Switch_10ms_Handler           
+00002d53  Switch_GetPressedEvents       
+00002d99  ResetISR                      
+00002da5  SVC_Handler                   
+00002da7  DebugMon_Handler              
+00002da9  PendSV_Handler                
+00002dad  GPIOPortA_Handler             
+00002daf  GPIOPortB_Handler             
+00002db1  GPIOPortC_Handler             
+00002db3  GPIOPortD_Handler             
+00002db5  GPIOPortE_Handler             
+00002db7  UART0_Handler                 
+00002db9  UART1_Handler                 
+00002dbb  SSI0_Handler                  
+00002dbd  I2C0_Handler                  
+00002dbf  PWM0Fault_Handler             
+00002dc1  PWM0Generator0_Handler        
+00002dc3  PWM0Generator1_Handler        
+00002dc5  PWM0Generator2_Handler        
+00002dc7  Quadrature0_Handler           
+00002dc9  ADC0Seq0_Handler              
+00002dcb  ADC0Seq1_Handler              
+00002dcd  ADC0Seq2_Handler              
+00002dcf  ADC0Seq3_Handler              
+00002dd1  WDT_Handler                   
+00002dd5  Timer0B_Handler               
+00002dd7  Timer1A_Handler               
+00002dd9  Timer1B_Handler               
+00002ddb  Timer2A_Handler               
+00002ddd  Timer2B_Handler               
+00002ddf  Comp0_Handler                 
+00002de1  Comp1_Handler                 
+00002de3  Comp2_Handler                 
+00002de5  SysCtl_Handler                
+00002de7  FlashCtl_Handler              
+00002de9  GPIOPortF_Handler             
+00002deb  GPIOPortG_Handler             
+00002ded  GPIOPortH_Handler             
+00002def  UART2_Handler                 
+00002df1  SSI1_Handler                  
+00002df3  Timer3A_Handler               
+00002df5  Timer3B_Handler               
+00002df7  I2C1_Handler                  
+00002df9  Quadrature1_Handler           
+00002dfb  CAN0_Handler                  
+00002dfd  CAN1_Handler                  
+00002dff  CAN2_Handler                  
+00002e01  Ethernet_Handler              
+00002e03  Hibernate_Handler             
+00002e05  USB0_Handler                  
+00002e07  PWM0Generator3_Handler        
+00002e09  uDMA_Handler                  
+00002e0b  uDMA_Error                    
+00002e0d  ADC1Seq0_Handler              
+00002e0f  ADC1Seq1_Handler              
+00002e11  ADC1Seq2_Handler              
+00002e13  ADC1Seq3_Handler              
+00002e15  I2S0_Handler                  
+00002e17  ExtBus_Handler                
+00002e19  GPIOPortJ_Handler             
+00002e1b  GPIOPortK_Handler             
+00002e1d  GPIOPortL_Handler             
+00002e1f  SSI2_Handler                  
+00002e21  SSI3_Handler                  
+00002e23  UART3_Handler                 
+00002e25  UART4_Handler                 
+00002e27  UART5_Handler                 
+00002e29  UART6_Handler                 
+00002e2b  UART7_Handler                 
+00002e2d  I2C2_Handler                  
+00002e2f  I2C3_Handler                  
+00002e31  Timer4A_Handler               
+00002e33  Timer4B_Handler               
+00002e35  Timer5A_Handler               
+00002e37  Timer5B_Handler               
+00002e39  WideTimer0A_Handler           
+00002e3b  WideTimer0B_Handler           
+00002e3d  WideTimer1A_Handler           
+00002e3f  WideTimer1B_Handler           
+00002e41  WideTimer2A_Handler           
+00002e43  WideTimer2B_Handler           
+00002e45  WideTimer3A_Handler           
+00002e47  WideTimer3B_Handler           
+00002e49  WideTimer4A_Handler           
+00002e4b  WideTimer4B_Handler           
+00002e4d  WideTimer5A_Handler           
+00002e4f  WideTimer5B_Handler           
+00002e51  FPU_Handler                   
+00002e53  PECI0_Handler                 
+00002e55  LPC0_Handler                  
+00002e57  I2C4_Handler                  
+00002e59  I2C5_Handler                  
+00002e5b  GPIOPortM_Handler             
+00002e5d  GPIOPortN_Handler             
+00002e5f  Quadrature2_Handler           
+00002e61  Fan0_Handler                  
+00002e63  GPIOPortP_Handler             
+00002e65  GPIOPortP1_Handler            
+00002e67  GPIOPortP2_Handler            
+00002e69  GPIOPortP3_Handler            
+00002e6b  GPIOPortP4_Handler            
+00002e6d  GPIOPortP5_Handler            
+00002e6f  GPIOPortP6_Handler            
+00002e71  GPIOPortP7_Handler            
+00002e73  GPIOPortQ_Handler             
+00002e75  GPIOPortQ1_Handler            
+00002e77  GPIOPortQ2_Handler            
+00002e79  GPIOPortQ3_Handler            
+00002e7b  GPIOPortQ4_Handler            
+00002e7d  GPIOPortQ5_Handler            
+00002e7f  GPIOPortQ6_Handler            
+00002e81  GPIOPortQ7_Handler            
+00002e83  GPIOPortR_Handler             
+00002e85  GPIOPortS_Handler             
+00002e87  PWM1Generator0_Handler        
+00002e89  PWM1Generator1_Handler        
+00002e8b  PWM1Generator2_Handler        
+00002e8d  PWM1Generator3_Handler        
+00002e8f  PWM1Fault_Handler             
+00002e91  DisableInterrupts             
+00002e95  EnableInterrupts              
+00002e99  StartCritical                 
+00002ea1  EndCritical                   
+00002ea7  WaitForInterrupt              
+00002ead  Sound_Init                    
+00002f2b  Sound_Off                     
+00002f7d  SysTick_Handler               
+00002fb5  Timer0A_Init                  
+0000302b  Timer0A_Handler               
+0000303b  Timer0A_Stop                  
+00003079  __aeabi_memcpy                
+00003079  __aeabi_memcpy4               
+00003079  __aeabi_memcpy8               
+00003079  memcpy                        
+00003115  PLL_Init                      
+0000319d  __TI_decompress_lzss          
+00003205  __TI_auto_init_nobinit_nopinit
+00003249  _c_int00_noargs               
+0000327d  __TI_zero_init_nomemset       
+00003299  main                          
+000032b3  __TI_decompress_none          
+000032c1  _system_pre_init              
+000032c5  C$$EXIT                       
+000032c5  abort                         
+000037c3  dBfs                          
+00003aa2  circle                        
+00003b78  smallCircle                   
+00003bfc  __TI_Handler_Table_Base       
+00003c08  __TI_Handler_Table_Limit      
+00003c10  __TI_CINIT_Base               
+00003c20  __TI_CINIT_Limit              
+20000000  __stack                       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+20000200  __STACK_END                   
+20000200  __STACK_TOP                   
+20000224  Message                       
+2000023c  Messageindex                  
+20000240  PeriodicTask0                 
+20000244  X                             
+20000248  Ymax                          
+2000024c  Ymin                          
+20000250  Yrange                        
+20000290  StX                           
+20000294  StY                           
+20000298  StTextColor                   
+200002a0  lastj                         
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[251 symbols]
