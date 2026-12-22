@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>EE445L LAB 4E: Web Controller</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Left panel (MQTT monitor) */
+        .left-panel {
+            width: 340px;
+            border-right: 2px solid #ccc;
+        }
+
+        /* Right panel (clock + controls) */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-frame {
+            height: 170px;
+            border-bottom: 2px solid #ccc;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE: MQTT Monitor -->
+    <div class="left-panel">
+        <iframe src="mqtt_monitor.htm"></iframe>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+
+        <!-- Internet Time -->
+        <div class="top-frame">
+            <iframe src="internet_time.htm"></iframe>
+        </div>
+
+        <!-- Control Buttons -->
+        <div style="flex:1;">
+            <iframe src="mqtt_app.htm"></iframe>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

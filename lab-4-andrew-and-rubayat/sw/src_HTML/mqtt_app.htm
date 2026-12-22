@@ -1,0 +1,132 @@
+<!-- -------------------------------------------- -->
+<!-- --------- LAB 4E Web Application ----------- -->
+<!-- 
+    Mashed up by: Mark McDermott   from various sources
+    Project:      EE445L Lab 4E
+    Date:         6/6/23
+-->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>MQTT Control</title>
+
+<style>
+
+/* Button grid layout */
+.btn-grid{
+  display:grid;
+  grid-template-columns: 260px 260px;
+  gap: 18px 22px;
+  padding-left: 28px;
+  margin-top: 10px;
+}
+
+/* Base button style */
+.btn{
+  border: none;
+  color: white;
+  width: 260px;
+  height: 72px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-family: Verdana, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+  transition: transform 0.06s ease, filter 0.12s ease;
+}
+
+.btn:active{
+  transform: scale(0.98);
+}
+
+.btn:hover{
+  filter: brightness(1.06);
+}
+
+/* Individual button colors */
+.c-mode { background: #0a8fb6; }   /* teal */
+.c-hour { background: #535aa8; }   /* purple */
+.c-min  { background: #2f4f2e; }   /* dark green */
+.c-arm  { background: #44ad52; }   /* bright green */
+.c-stop { background: #4f847f; }   /* sea green */
+.c-bg   { background: #0a8fb6; }   /* teal */
+
+hr {
+  border: none;
+  height: 5px;
+  background-color: #a2ecee;
+}
+
+</style>
+
+<link rel="stylesheet" href="lib/styles.css">
+
+</head>
+
+<body>
+
+<h3 style="font-family:verdana;">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Board Time
+</h3>
+
+<!-- EMQX MQTT Client -->
+<script src="lib/mqtt.min.js"></script>
+
+<div id="board-mode" style="font-family:verdana; padding-left:28px; margin-bottom:8px;">
+  MODE: TIME
+</div>
+
+<!-- Clock display -->
+<div id="board-clock"></div>
+
+
+<!-- Your JS logic -->
+<script src="clock_page.js"></script>
+
+<br><br>
+
+<!-- Button Grid -->
+<div class="btn-grid">
+
+  <button class="btn c-mode"
+          onclick="toggle_mode();">
+          Toggle Mode
+  </button>
+
+  <button class="btn c-hour"
+          onclick="inc_hour();">
+          Hour +
+  </button>
+
+  <button class="btn c-min"
+          onclick="inc_min();">
+          Minute +
+  </button>
+
+  <button class="btn c-arm"
+          onclick="arm_disarm();">
+          Arm / Disarm
+  </button>
+
+  <button class="btn c-stop"
+          onclick="stop_alarm();">
+          Stop Alarm
+  </button>
+
+  <button class="btn c-bg"
+          onclick="toggle_bg();">
+          Toggle Background
+  </button>
+
+</div>
+
+<!-- Start MQTT connection -->
+<script>
+connect();
+</script>
+
+</body>
+</html>
